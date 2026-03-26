@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recover Password - Stackly</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .illustration {
+            flex: 1.2;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+        }
+
+        .form-side {
+            flex: 1;
+            background: #1e3c72;
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+        }
+
+        .logo-box {
+            background: white;
+            color: #1e3c72;
+            display: inline-block;
+            align-self: center;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .instruction-text {
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .input-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 0;
+            color: white;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #4facfe;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+
+        .btn-submit:hover {
+            background-color: #00f2fe;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.85rem;
+        }
+
+        .footer-text a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 800px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/forgot-password-concept-illustration_114360-1123.jpg"
+                alt="Forgot Password Illustration">
+        </div>
+
+        <div class="form-side">
+            <h2>RECOVER</h2>
+            <div class="logo-box"><span>STACKLY</span></div>
+
+            <p class="instruction-text">
+                Enter your email to receive a reset link.
+            </p>
+
+            <div class="input-group">
+                <input type="text" id="recoverInput" placeholder="Email or Mobile Number" required>
+            </div>
+
+            <button class="btn-submit" onclick="sendLink()">Send Reset Link</button>
+            <p class="footer-text">
+                <a href="login.html">Back to Login</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function sendLink() {
+            const userInput = document.getElementById('recoverInput').value.trim();
+
+            // Regex for basic Email validation
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            // Regex for Phone (looks for 10-15 digits, allows optional +)
+            const phonePattern = /^\+?[0-9]{10,15}$/;
+
+            if (emailPattern.test(userInput)) {
+                alert("A reset link has been sent to your email: " + userInput);
+                // Here you would call your backend to send an EMAIL
+            }
+            else if (phonePattern.test(userInput)) {
+                alert("A reset code has been sent via SMS to: " + userInput);
+                // Here you would call your backend to send an SMS
+            }
+            else {
+                alert("Please enter a valid email address or phone number.");
+            }
+        }
+    </script>
+</body>
+
+</html>

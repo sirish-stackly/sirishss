@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Join Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 1050px;
+            max-width: 95%;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .illustration {
+            flex: 1.2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px;
+            background-color: #fcfcfc;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 500px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.1));
+        }
+
+        .form-side {
+            flex: 1;
+            background: linear-gradient(135deg, #0f2027 0%, #203a43 50%, #2c5364 100%);
+            padding: 40px 50px;
+            color: white;
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+        }
+
+        .logo-pill {
+            background: #4facfe;
+            color: white;
+            display: inline-block;
+            padding: 6px 25px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .input-wrapper {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        input {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 10px 15px;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #4facfe;
+        }
+
+        .error-text {
+            color: #ff6b6b;
+            font-size: 0.7rem;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .btn-signup {
+            width: 100%;
+            padding: 14px;
+            background: #4facfe;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-signup:hover {
+            background: #00f2fe;
+            transform: translateY(-2px);
+        }
+
+        .footer-links {
+            margin-top: 20px;
+            font-size: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #4facfe;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .google-btn {
+            width: 100%;
+            background: white;
+            color: #333;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            margin-top: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .container {
+                flex-direction: column;
+                width: 95%;
+            }
+
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/software-tester-concept-illustration_114360-1175.jpg"
+                alt="Dev Illustration">
+        </div>
+        <div class="form-side">
+            <h2>Get Started</h2>
+            <div class="logo-pill">STACKLY</div>
+            <form id="signupForm">
+                <div class="input-wrapper">
+                    <input type="text" id="name" placeholder="Full Name (e.g., Sirish S or Sirish Sirra)" required>
+                    <div id="nameError" class="error-text">Please enter your Name with an Initial or Surname.</div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="email" id="email" placeholder="Email Address" required>
+                    <div id="emailError" class="error-text">Use Gmail, Outlook, or Yahoo (.com/.in).</div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="text" id="mobile" placeholder="Mobile Number (10 digits)" maxlength="10"
+                        inputmode="numeric" required>
+                    <div id="mobileError" class="error-text">Exactly 10 numeric digits required.</div>
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="password" placeholder="Create Password" required>
+                    <div id="passError" class="error-text"></div>
+                    <p style="font-size: 0.55rem; color: rgba(255,255,255,0.4); margin-top: 5px;">Min 8 chars, 1
+                        Uppercase, 1 Number, 1 Special Char.</p>
+                </div>
+                <div class="input-wrapper">
+                    <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+                    <div id="confirmPassError" class="error-text">Passwords do not match.</div>
+                </div>
+                <button type="submit" class="btn-signup">Create Account</button>
+            </form>
+            <p class="footer-links">Member already? <a href="login.html">Sign In</a></p>
+            <button class="google-btn"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="18">
+                Continue with Google</button>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            // Capture Values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim().toLowerCase();
+            const mobile = document.getElementById('mobile').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            // Error Elements
+            const nameError = document.getElementById('nameError');
+            const emailError = document.getElementById('emailError');
+            const mobileError = document.getElementById('mobileError');
+            const passError = document.getElementById('passError');
+            const confirmPassError = document.getElementById('confirmPassError');
+
+            let isValid = true;
+
+            // 1. Username/Name Validation (Accept small + capital letters)
+            const nameRegex = /^[A-Za-z]+(?:\s[A-Za-z]+)+$/;
+
+            if (!nameRegex.test(name)) {
+                nameError.textContent = "Enter at least two words (Name + Initial/Surname), letters only.";
+                nameError.style.display = 'block';
+                isValid = false;
+            } else {
+                nameError.style.display = 'none';
+            }
+            // 2. Email Provider Validation (gmail, outlook, yahoo | .com, .in)
+            // Added logic to block typos like "gnail"
+            const emailRegex = /^[a-z0-9._%+-]+@(gmail|outlook|yahoo)\.(com|in)$/;
+            const typoCheck = ['gnail.com', 'gmal.com', 'gamil.com'];
+            const isTypo = typoCheck.some(t => email.includes(t));
+
+            if (!emailRegex.test(email) || isTypo) {
+                emailError.textContent = isTypo ? "Typo detected! Use @gmail.com" : "Please use @gmail, @outlook, or @yahoo (.com/.in)";
+                emailError.style.display = 'block';
+                isValid = false;
+            } else { emailError.style.display = 'none'; }
+
+            // 3. DUPLICATE CHECK
+            const savedEmail = localStorage.getItem('storedEmail');
+            if (savedEmail === email) {
+                alert("USER ALREADY EXISTS with this email ID!");
+                isValid = false;
+                return;
+            }
+
+            // 4. Mobile Validation
+            if (!/^\d{10}$/.test(mobile)) {
+                mobileError.style.display = 'block';
+                isValid = false;
+            } else { mobileError.style.display = 'none'; }
+
+            // 5. Password Logic
+            const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            if (!passwordRegex.test(password)) {
+                passError.textContent = "Security rules not met.";
+                passError.style.display = 'block';
+                isValid = false;
+            } else { passError.style.display = 'none'; }
+
+            // 6. Confirm Password
+            if (password !== confirmPassword) {
+                confirmPassError.style.display = 'block';
+                isValid = false;
+            } else { confirmPassError.style.display = 'none'; }
+
+            // Final Save
+            if (isValid) {
+                localStorage.setItem('storedName', name);
+                localStorage.setItem('storedEmail', email);
+                localStorage.setItem('storedPhone', mobile);
+                localStorage.setItem('storedPassword', password);
+
+                alert("Account Created Successfully! Redirecting to Login...");
+                window.location.href = 'login.html';
+            }
+        });
+
+        document.getElementById('mobile').addEventListener('input', function (e) {
+            this.value = this.value.replace(/[^0-9]/g, '');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Account Recovery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .illustration {
+            flex: 1.2;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+        }
+
+        .form-side {
+            flex: 1;
+            background: #1e3c72;
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .modal-card {
+            width: 450px;
+            background: linear-gradient(180deg, #243b55 0%, #141e30 100%);
+            border-radius: 15px;
+            padding: 40px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .dark-theme {
+            background: linear-gradient(180deg, #243b55 0%, #141e30 100%) !important;
+        }
+
+        h2 {
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .logo-box {
+            background: white;
+            color: #1e3c72;
+            display: inline-block;
+            align-self: center;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .instruction-text {
+            font-size: 0.85rem;
+            margin-bottom: 25px;
+            opacity: 0.9;
+            line-height: 1.5;
+        }
+
+        .password-rules {
+            font-size: 0.75rem;
+            text-align: left;
+            margin-bottom: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 8px;
+            color: #ffcc00;
+        }
+
+        /* Styling for the New OTP Card */
+        .otp-card {
+            background: #1e2a3a;
+            color: white;
+            width: 400px;
+            padding: 40px 20px;
+            border-radius: 16px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .otp-input-group {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 25px 0;
+        }
+
+        .otp-input-group input {
+            width: 50px;
+            height: 55px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid #455a64;
+            border-radius: 8px;
+            color: white;
+            text-align: center;
+            font-size: 1.5rem;
+            outline: none;
+        }
+
+        .otp-input-group input:focus {
+            border-color: #f4b400;
+        }
+
+        .confirm-btn {
+            background: #f4b400;
+            border: none;
+            width: 80%;
+            padding: 14px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            margin: 15px 0;
+            transition: transform 0.2s;
+        }
+
+        .confirm-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .subtitle,
+        .change-number,
+        .resend-text {
+            font-size: 0.85rem;
+            color: #b0bec5;
+            margin: 10px 0;
+        }
+
+        .icon-container {
+            margin-bottom: 20px;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 0;
+            color: white;
+            outline: none;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .otp-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            color: white;
+            outline: none;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #4facfe;
+            border: none;
+            border-radius: 5px;
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-yellow {
+            background-color: #f39c12 !important;
+            color: #000 !important;
+            border-radius: 25px !important;
+        }
+
+        .success-badge {
+            background: #f39c12;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            color: white;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.85rem;
+        }
+
+        .footer-text a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .back-arrow {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 800px) {
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container" id="step-recover">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/forgot-password-concept-illustration_114360-1123.jpg"
+                alt="Recover">
+        </div>
+        <div class="form-side">
+            <h2>Recover</h2>
+            <div class="logo-box">STACKLY</div>
+            <p class="instruction-text">Enter your email or 10-digit mobile number to receive a reset code.</p>
+            <div class="input-group">
+                <input type="text" id="recoverInput" placeholder="Email or Mobile Number">
+            </div>
+            <button class="btn-submit" onclick="sendResetCode()">Send Reset Link</button>
+            <p class="footer-text"><a href="login.html">Back to Login</a></p>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="step-verify" style="display: none;">
+        <div class="otp-card">
+            <button class="back-btn" onclick="goBack()">←</button>
+
+            <div class="content">
+                <div class="icon-container">
+                    <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke-width="1.5">
+                        <rect x="7" y="2" width="10" height="20" rx="2" stroke="#ffffff" />
+                        <circle cx="12" cy="18" r="0.5" fill="white" />
+                        <circle cx="16" cy="6" r="4" fill="#f4b400" stroke="none" />
+                    </svg>
+                </div>
+
+                <h2 id="verify-title">Verify your Mobile</h2>
+                <p class="subtitle" id="verify-detail">Please enter the 4 digit code sent to your<br>Registered mobile
+                    number</p>
+
+                <div class="otp-input-group">
+                    <input type="text" class="otp-input" maxlength="1" inputmode="numeric" placeholder="·">
+                    <input type="text" class="otp-input" maxlength="1" inputmode="numeric" placeholder="·">
+                    <input type="text" class="otp-input" maxlength="1" inputmode="numeric" placeholder="·">
+                    <input type="text" class="otp-input" maxlength="1" inputmode="numeric" placeholder="·">
+                </div>
+
+                <p class="change-number" id="changeText">
+                    Want to change your Mobile Number?
+                    <a href="#" onclick="goBack()">Change Here</a>
+                </p>
+
+                <button class="confirm-btn" onclick="validateOTP()">Confirm</button>
+
+                <p class="resend-text">Resend <strong style="cursor:pointer" onclick="sendResetCode()">CODE</strong></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="container" id="step-success" style="display: none;">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/successful-verification-concept-illustration_114360-5449.jpg"
+                alt="Success">
+        </div>
+        <div class="form-side dark-theme">
+            <div class="success-badge">✔</div>
+            <h2>Verified !</h2>
+            <p class="instruction-text">You have successfully verified your identity.</p>
+            <button class="btn-submit btn-yellow" onclick="showNewPassword()">Start Reset</button>
+        </div>
+    </div>
+
+    <div class="container" id="step-new-password" style="display: none;">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/reset-password-concept-illustration_114360-7886.jpg"
+                alt="Reset Password">
+        </div>
+        <div class="form-side dark-theme">
+            <h2>New Password</h2>
+            <p class="instruction-text">Create a strong password to secure your account.</p>
+
+            <div class="password-rules">
+                • Min. 8 chars<br>
+                • Upper & Lowercase (A, a)<br>
+                • Number (0-9)<br>
+                • Special char (!@#$%^&*)
+            </div>
+
+            <div class="input-group">
+                <input type="password" id="newPass" placeholder="New Password">
+                <input type="password" id="confirmPass" placeholder="Confirm New Password">
+            </div>
+            <button class="btn-submit btn-yellow" onclick="handleFinalReset()">Update Password</button>
+            <button class="btn-submit" onclick="goToLogin()" style="margin-top:10px;">
+                Go to Login
+            </button>
+        </div>
+    </div>
+
+    <script>
+        let otpAttempts = 0;
+        const MAX_OTP_ATTEMPTS = 3;
+        let lastRequestTime = 0;
+        const RATE_LIMIT_MS = 60000;
+        let generatedOTP = null;
+        let otpExpiryTimeout = null;
+
+        function sendResetCode() {
+            const now = Date.now();
+            const input = document.getElementById('recoverInput').value.trim();
+
+            const isNumeric = /^\d+$/.test(input);
+            if (isNumeric && input.length !== 10) {
+                alert("Error: Mobile number must be exactly 10 digits.");
+                return;
+            }
+            if (!isNumeric && !input.includes('@')) {
+                alert("Please enter a valid email or 10-digit mobile number.");
+                return;
+            }
+
+            if (now - lastRequestTime < RATE_LIMIT_MS) {
+                const secondsLeft = Math.ceil((RATE_LIMIT_MS - (now - lastRequestTime)) / 1000);
+                alert(`Please wait ${secondsLeft} seconds before requesting a new code.`);
+                return;
+            }
+
+            generatedOTP = Math.floor(1000 + Math.random() * 9000).toString();
+            otpAttempts = 0;
+            lastRequestTime = now;
+
+            if (otpExpiryTimeout) clearTimeout(otpExpiryTimeout);
+            otpExpiryTimeout = setTimeout(() => {
+                generatedOTP = null;
+                alert("Your OTP has expired. Please request a new one.");
+                goBack();
+            }, 600000);
+
+            const isEmail = input.includes('@');
+            document.getElementById('verify-title').innerText = isEmail ? "Verify your Email" : "Verify your Mobile";
+            document.getElementById('verify-detail').innerHTML = `Please enter the 4-digit code sent to <br><b>${input}</b>`;
+            document.getElementById('changeText').innerHTML = isEmail
+                ? 'Want to change your Email? <a href="#" onclick="goBack()">Change Here</a>'
+                : 'Want to change your Mobile Number? <a href="#" onclick="goBack()">Change Here</a>';
+            console.log("%c STACKLY SECURITY: Your OTP is " + generatedOTP, "color: #f39c12; font-weight: bold; font-size: 14px;");
+            alert("Success! Your verification code is: " + generatedOTP);
+
+            document.getElementById('step-recover').style.display = 'none';
+            document.getElementById('step-verify').style.display = 'block';
+        }
+
+        function validateOTP() {
+            let enteredCode = "";
+            document.querySelectorAll('.otp-input').forEach(i => enteredCode += i.value);
+
+            if (!generatedOTP) {
+                alert("OTP expired. Please request a new code.");
+                return;
+            }
+
+            if (enteredCode === generatedOTP) {
+                generatedOTP = null;
+                document.getElementById('step-verify').style.display = 'none';
+                document.getElementById('step-success').style.display = 'flex';
+            } else {
+                otpAttempts++;
+                if (otpAttempts >= MAX_OTP_ATTEMPTS) {
+                    alert("Security Lock: Maximum attempts exceeded.");
+                    goBack();
+                } else {
+                    alert(`Incorrect code. You have ${MAX_OTP_ATTEMPTS - otpAttempts} attempts left.`);
+                }
+            }
+        }
+
+        function showNewPassword() {
+            document.getElementById('step-success').style.display = 'none';
+            document.getElementById('step-new-password').style.display = 'flex';
+        }
+
+        // --- UPDATED: PASSWORD RULES VALIDATION ---
+        function handleFinalReset() {
+            const pass = document.getElementById('newPass').value;
+            const confirm = document.getElementById('confirmPass').value;
+            const savedPassword = localStorage.getItem('storedPassword');
+
+
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/;
+
+            if (!passwordRegex.test(pass)) {
+                alert("Password does not meet the security requirements:\n- Minimum 8 characters\n- At least 1 uppercase letter\n- At least 1 lowercase letter\n- At least 1 number\n- At least 1 special character (!@#$%^&*)");
+                return;
+            }
+
+            if (pass === savedPassword) {
+                alert("Security Alert: You cannot reuse your previous password!");
+                return;
+            }
+
+            if (pass !== confirm) {
+                alert("Passwords do not match!");
+                return;
+            }
+
+            localStorage.setItem('storedPassword', pass);
+
+            alert("Success! Your password has been updated. Redirecting to login...");
+            window.location.href = 'login.html';
+        }
+
+        function goBack() {
+            document.getElementById('step-verify').style.display = 'none';
+            document.getElementById('step-recover').style.display = 'flex';
+            document.querySelectorAll('.otp-input').forEach(i => i.value = "");
+        }
+
+        function goToLogin() {
+            window.location.href = "login.html";
+        }
+        const inputs = document.querySelectorAll('.otp-input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('keyup', (e) => {
+                if (e.target.value.length === 1 && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+                if (e.key === "Backspace" && index > 0 && e.target.value.length === 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+            input.addEventListener('input', function () {
+                this.value = this.value.replace(/[^0-9]/g, '');
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stackly - Login</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            display: flex;
+            width: 1000px;
+            max-width: 95%;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .illustration {
+            flex: 1.2;
+            background-color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .illustration img {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+        }
+
+        .form-side {
+            flex: 1;
+            background: #1e3c72;
+            /* Solid dark blue matching your theme */
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center;
+        }
+
+        h2 {
+            font-weight: 300;
+            letter-spacing: 4px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .logo-box {
+            background: white;
+            color: #1e3c72;
+            display: inline-block;
+            align-self: center;
+            padding: 8px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* Updated to match the "Line Only" style from your image */
+        .input-group input {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 12px 0;
+            color: white;
+            outline: none;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .input-group input:focus {
+            border-bottom: 1px solid #f39c12;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 12px;
+            background-color: #f39c12;
+            /* Orange to match "Update Password" button */
+            border: none;
+            border-radius: 25px;
+            color: black;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background-color: #e67e22;
+        }
+
+        .login-footer {
+            margin-top: 20px;
+        }
+
+        .login-footer a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-size: 0.85rem;
+        }
+
+        .footer-text {
+            margin-top: 25px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 800px) {
+            .illustration {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="illustration">
+            <img src="https://img.freepik.com/free-vector/privacy-policy-concept-illustration_114360-7853.jpg"
+                alt="Login">
+        </div>
+
+        <div class="form-side">
+            <h2>LOGIN</h2>
+            <div class="logo-box">STACKLY</div>
+
+            <form id="authForm">
+                <div class="input-group">
+                    <input type="text" id="loginIdentifier" placeholder="Email or 10-digit Phone" required>
+                </div>
+
+                <div class="input-group">
+                    <input type="password" id="loginPassword" placeholder="Password" required>
+                </div>
+
+                <button type="submit" class="btn-submit">Login</button>
+            </form>
+
+            <div class="login-footer">
+                <a href="recover.html">Forgot Your Password?</a>
+            </div>
+
+            <p class="footer-text">Don't have an account?
+                <a href="signup.html" style="color: #ffcc00; text-decoration: none; font-weight: bold;">Sign Up</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('authForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const identifier = document.getElementById('loginIdentifier').value.trim();
+            const typedPassword = document.getElementById('loginPassword').value;
+
+            // 1. Fetch current stored data
+            const savedEmail = localStorage.getItem('storedEmail');
+            const savedPhone = localStorage.getItem('storedPhone');
+            const savedPassword = localStorage.getItem('storedPassword');
+
+            // 2. Strict Phone Validation (10 digits)
+            const isNumeric = /^\d+$/.test(identifier);
+            if (isNumeric && identifier.length !== 10) {
+                alert("Error: Phone number must be exactly 10 digits.");
+                return;
+            }
+
+            // 3. Debugging: If login fails, check if data even exists
+            if (!savedPassword) {
+                // If no password exists in localStorage, the user likely hasn't signed up or reset correctly
+                alert("No account found. Please sign up first.");
+                return;
+            }
+
+            // 4. AUTHENTICATION LOGIC
+            // We check if the input matches the stored email OR phone, 
+            // AND the password matches what was set during reset.
+            const isEmailMatch = (savedEmail && identifier.toLowerCase() === savedEmail.toLowerCase());
+            const isPhoneMatch = (savedPhone && identifier === savedPhone);
+            const isPasswordMatch = (typedPassword === savedPassword);
+
+            if ((isEmailMatch || isPhoneMatch) && isPasswordMatch) {
+                alert("Login Successful! Welcome back to Stackly.");
+                // window.location.href = "dashboard.html"; 
+            }
+            else if (identifier === "admin@gmail.com" && typedPassword === "password123") {
+                alert("Admin Login Successful!");
+            }
+            else {
+                alert("Invalid credentials. If you just reset your password, ensure you are using the new one.");
+            }
+        });
+    </script>
+</body>
+
+</html>
